@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Istana Cartes — Permainan Matematik DSKP 7.1.4 Tingkatan 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #e8daf8;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --gold: #d97706;
+      --gold-container: #fef3c7;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-label: 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 28px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-gold: 0 6px 22px rgb(217 119 6 / 0.24);
+      --balloon-shade: inset -8px -10px 0 rgb(0 0 0 / 0.12);
+      --balloon-highlight: rgb(255 255 255 / 0.45);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Focus ring */
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool + Playful Display) */
+      --display-size: clamp(2.15rem, 1.5rem + 2.6vw, 3.4rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 3D Moving Carnival Background */
+    #carnival-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-grape);
+    }
+    .topbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    h2, .headline {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    h3, .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .prose-limit { max-width: 62ch; }
+
+    /* Sticker Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-gold { box-shadow: var(--shadow-gold); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Pills & Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+    .badge-grape {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .badge-positive {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+    .badge-warning {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .badge-error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      min-height: 44px;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-soft:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-quiet {
+      background: transparent;
+      color: var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container); }
+    .btn-lg {
+      padding: var(--space-md) var(--space-xl);
+      font-size: 1.125rem;
+      min-height: 52px;
+    }
+    .btn-danger {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Form Controls */
+    .field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .input {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .input:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    select.input {
+      padding-right: var(--space-xl);
+      cursor: pointer;
+    }
+    .inline-msg {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+    }
+    .inline-msg.visible { display: block; }
+    .inline-msg.error {
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .inline-msg.success {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    /* View Management */
+    .view { display: none; gap: var(--space-lg); }
+    .view.active {
+      display: grid;
+      animation: viewEnter var(--dur-long) var(--ease-out);
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .grid-2-mode {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .grid-game {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Rank Selector Cards */
+    .rank-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .rank-card {
+      text-align: left;
+      width: 100%;
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .rank-card:hover {
+      transform: var(--lift);
+      border-color: var(--primary);
+    }
+    .rank-card[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+    }
+    .rank-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Game HUD */
+    .hud-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .progress-track {
+      flex: 1 1 180px;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      min-width: 140px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Cartesian Plane SVG Container */
+    .plane-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #cartesian-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      display: block;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+    }
+
+    /* 3D Dartboard Container */
+    .dart-stage-wrap {
+      position: relative;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 250px;
+      height: 270px;
+    }
+    #dartboard-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .dart-banner {
+      position: absolute;
+      left: var(--space-sm);
+      right: var(--space-sm);
+      bottom: var(--space-sm);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-align: center;
+      box-shadow: var(--shadow-grape);
+      pointer-events: none;
+    }
+
+    /* Answer Choices */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-align: left;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-key {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.875rem;
+    }
+    .option-btn.selected-correct {
+      border-color: var(--positive);
+      background: var(--positive-container);
+    }
+    .option-btn.selected-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.selected-wrong {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+    .option-btn.selected-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback Panel */
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      gap: var(--space-sm);
+    }
+    .feedback-box.visible {
+      display: grid;
+      animation: viewEnter var(--dur-short) var(--ease-out);
+    }
+    .feedback-box.is-correct {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+    .feedback-box.is-wrong {
+      background: var(--error-container);
+      color: var(--on-surface);
+    }
+
+    /* Balloon Pop Mini-Game */
+    .balloon-arena {
+      position: relative;
+      min-height: 360px;
+      height: 380px;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+      overflow: hidden;
+      user-select: none;
+    }
+    .carnival-balloon {
+      position: absolute;
+      width: 64px;
+      height: 78px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform var(--dur-micro) var(--ease-bounce);
+    }
+    .carnival-balloon:hover { transform: scale(1.08); }
+    .balloon-body {
+      width: 58px;
+      height: 66px;
+      border-radius: 50% 50% 46% 46%;
+      position: relative;
+      box-shadow: var(--balloon-shade);
+    }
+    .balloon-body::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      width: 12px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--balloon-highlight);
+      transform: rotate(-20deg);
+    }
+    .balloon-c1 { background: var(--data-1); }
+    .balloon-c2 { background: var(--data-2); }
+    .balloon-c3 { background: var(--data-3); }
+    .balloon-c4 { background: var(--data-4); }
+    .balloon-string {
+      width: 2px;
+      height: 28px;
+      background: var(--outline);
+    }
+    .pop-burst {
+      position: absolute;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--primary);
+      pointer-events: none;
+      animation: burstUp 650ms var(--ease-out) forwards;
+    }
+    @keyframes burstUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-36px) scale(1.25); }
+    }
+
+    /* Ambassador Badge */
+    .ambassador-card {
+      background: var(--gold-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .ambassador-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: var(--rounded-full);
+      background: var(--gold);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Teacher Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+    tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .teacher-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .grid-2-mode,
+      .grid-game {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .app-shell { padding: var(--space-sm); }
+      .hero-panel { padding: var(--space-lg); }
+      .options-grid { grid-template-columns: 1fr; }
+      .teacher-controls { grid-template-columns: 1fr; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="carnival-bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <span class="badge">DSKP Matematik Tingkatan 2 • Bab 7 (7.1.4)</span>
+        <span class="badge badge-grape" id="top-status-pill">Tema Karnival 3D</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn btn-soft" id="btn-sound" onclick="toggleSound()" aria-pressed="true">
+          <i data-lucide="volume-2" aria-hidden="true"></i>
+          <span id="sound-label">Bunyi: Hidup</span>
+        </button>
+        <button type="button" class="btn btn-quiet" id="btn-home-nav" onclick="goToView('home')" style="display: none;">
+          <i data-lucide="home" aria-hidden="true"></i>
+          <span>Muka Hadapan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: MUKA HADAPAN -->
+    <section id="view-home" class="view active" aria-labelledby="home-title">
+      <div class="hero-panel">
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <span class="badge badge-sky">Satah Cartes 2D</span>
+          <span class="badge">Balingan Dart 3D</span>
+          <span class="badge badge-grape">Mini-Game Balloon Pop</span>
+        </div>
+
+        <h1 class="display" id="home-title">Istana <em>Cartes</em></h1>
+
+        <p class="prose-limit" style="margin: 0; font-size: 1.08rem;">
+          Terokai dunia karnival istana 3D dan kuasai kemahiran mengira jarak antara dua titik pada satah Cartes
+          mengikut Standard Pembelajaran <strong>7.1.4 Matematik Tingkatan 2</strong>. Bidik jawapan yang tepat pada
+          papan dart 3D, gunakan Segi Tiga Bantuan untuk menjejak komponen mengufuk dan mencancang, serta kumpul
+          mata bonus dalam permainan selingan karnival.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
+          <button type="button" class="btn btn-primary btn-lg" onclick="goToView('mode')">
+            <i data-lucide="play" aria-hidden="true"></i>
+            <span>MULA</span>
+          </button>
+          <span class="badge badge-sky" id="home-record-count">0 Rekod Tersimpan</span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="label-voice">Pangkat 1 • TP3</span>
+            <span class="badge">10 Soalan</span>
+          </div>
+          <h3>Satria</h3>
+          <p style="margin: var(--space-sm) 0 0; color: var(--on-surface-variant);">
+            Latih tubi jarak mengufuk dan jarak mencancang terus pada paksi koordinat yang sama merentasi keempat-empat sukuan.
+          </p>
+        </article>
+
+        <article class="card card-sky">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="label-voice">Pangkat 2 • TP4</span>
+            <span class="badge badge-sky">10 Soalan</span>
+          </div>
+          <h3>Panglima</h3>
+          <p style="margin: var(--space-sm) 0 0; color: var(--on-surface-variant);">
+            Kuasai jarak condong antara dua titik menggunakan rumus jarak dan hubungan Teorem Pythagoras.
+          </p>
+        </article>
+
+        <article class="card card-grape">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="label-voice">Pangkat 3 • TP5–TP6</span>
+            <span class="badge badge-grape">5 Soalan</span>
+          </div>
+          <h3>Mahkota</h3>
+          <p style="margin: var(--space-sm) 0 0; color: var(--on-surface-variant);">
+            Selesaikan cabaran KBAT, perimeter poligon dan koordinat terabai untuk membuka <strong>Lencana Duta Istana Cartes</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PEMILIHAN MOD -->
+    <section id="view-mode" class="view" aria-labelledby="mode-title">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <span class="label-voice">Langkah Seterusnya</span>
+          <h2 id="mode-title">Pemilihan Mod Permainan</h2>
+        </div>
+        <button type="button" class="btn btn-soft" onclick="goToView('home')">
+          <i data-lucide="arrow-left" aria-hidden="true"></i>
+          <span>Kembali</span>
+        </button>
+      </div>
+
+      <div class="grid-2-mode">
+        <!-- Mod Murid -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="label-voice">Laluan Pembelajaran</span>
+              <h3>Mod Murid</h3>
+            </div>
+            <span class="badge">TP3 – TP6</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--space-md);">
+            <div class="field">
+              <label for="student-name">Nama Penuh Murid</label>
+              <input type="text" id="student-name" class="input" maxlength="50" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="student-class">Kelas</label>
+              <input type="text" id="student-class" class="input" maxlength="30">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Pilih Pangkat Cabaran</label>
+            <div class="rank-list" id="rank-selector">
+              <button type="button" class="rank-card" data-rank="Satria" aria-pressed="true" onclick="selectRank('Satria')">
+                <div class="rank-card-top">
+                  <strong>Satria — Jarak Mengufuk &amp; Mencancang</strong>
+                  <span class="badge">10 Soalan • TP3</span>
+                </div>
+                <span style="font-size: 0.9rem; color: var(--on-surface-variant);">
+                  Menentukan jarak lurus apabila koordinat-x atau koordinat-y adalah sama.
+                </span>
+              </button>
+
+              <button type="button" class="rank-card" data-rank="Panglima" aria-pressed="false" onclick="selectRank('Panglima')">
+                <div class="rank-card-top">
+                  <strong>Panglima — Jarak Condong (Teorem Pythagoras)</strong>
+                  <span class="badge badge-sky">10 Soalan • TP4</span>
+                </div>
+                <span style="font-size: 0.9rem; color: var(--on-surface-variant);">
+                  Mengira jarak antara dua titik condong menggunakan rumus jarak pada satah Cartes.
+                </span>
+              </button>
+
+              <button type="button" class="rank-card" data-rank="Mahkota" aria-pressed="false" onclick="selectRank('Mahkota')">
+                <div class="rank-card-top">
+                  <strong>Mahkota — KBAT, Perimeter &amp; Koordinat Terabai</strong>
+                  <span class="badge badge-grape">5 Soalan • TP5–TP6</span>
+                </div>
+                <span style="font-size: 0.9rem; color: var(--on-surface-variant);">
+                  Cabaran penyelesaian masalah yang membuka Lencana Duta Istana Cartes apabila siap.
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div id="student-form-msg" class="inline-msg error" role="alert"></div>
+
+          <button type="button" class="btn btn-primary btn-lg" onclick="startStudentMission()">
+            <i data-lucide="target" aria-hidden="true"></i>
+            <span>Mula Cabaran</span>
+          </button>
+        </div>
+
+        <!-- Mod Guru -->
+        <div class="card card-grape" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="label-voice">Pentaksiran Bilik Darjah</span>
+              <h3>Mod Guru</h3>
+            </div>
+            <span class="badge badge-grape">Akses PIN</span>
+          </div>
+
+          <p style="margin: 0; color: var(--on-surface-variant);">
+            Semak laporan prestasi setiap murid termasuk skor, bilangan jawapan betul, Tahap Penguasaan (TP3–TP6), serta muat turun laporan Excel (CSV).
+          </p>
+
+          <div class="field">
+            <label for="teacher-pin">Masukkan PIN Guru (4 Digit)</label>
+            <input type="password" id="teacher-pin" class="input" inputmode="numeric" maxlength="8">
+          </div>
+
+          <div id="teacher-pin-msg" class="inline-msg error" role="alert"></div>
+
+          <button type="button" class="btn btn-secondary" onclick="verifyTeacherPin()">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>Buka Dashboard Guru</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ARENA PERMAINAN -->
+    <section id="view-game" class="view" aria-labelledby="question-heading">
+      <!-- HUD -->
+      <div class="hud-bar">
+        <div class="hud-stats">
+          <strong id="hud-student">Murid</strong>
+          <span class="badge" id="hud-rank">Satria</span>
+          <span class="badge badge-sky tabular" id="hud-progress-text">Soalan 1 / 10</span>
+        </div>
+
+        <div class="progress-track" aria-label="Kemajuan soalan">
+          <div class="progress-fill" id="hud-progress-bar"></div>
+        </div>
+
+        <div class="hud-stats">
+          <span class="badge badge-grape tabular" id="hud-score">0 Mata</span>
+          <span class="badge badge-positive tabular" id="hud-correct">0 Betul</span>
+        </div>
+      </div>
+
+      <!-- Main Arena -->
+      <div class="grid-game">
+        <!-- Left: Question & Cartesian Plane -->
+        <div class="card" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+            <span class="badge badge-grape" id="question-tp-badge">TP3</span>
+            <button type="button" class="btn btn-soft" id="btn-hint" onclick="toggleTriangleHint()" aria-pressed="false">
+              <i data-lucide="triangle" aria-hidden="true"></i>
+              <span id="hint-btn-text">Segi Tiga Bantuan / Petunjuk</span>
+            </button>
+          </div>
+
+          <h2 id="question-heading">Memuatkan soalan…</h2>
+
+          <div class="plane-wrap">
+            <svg id="cartesian-svg" viewBox="0 0 420 420" role="img" aria-label="Satah Cartes 2D bagi soalan"></svg>
+          </div>
+
+          <div id="hint-note" class="inline-msg" style="background: var(--tertiary-container); color: var(--on-surface);">
+            Segi Tiga Bantuan dipaparkan: perhatikan garisan mengufuk (dx) dan garisan mencancang (dy) pada petak grid untuk membantu pengiraan anda.
+          </div>
+        </div>
+
+        <!-- Right: 3D Dartboard & Answer Options -->
+        <div class="card card-sky" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="label-voice">Sasaran Karnival 3D</span>
+              <h3>Papan Dart</h3>
+            </div>
+            <span class="badge badge-sky">Klik Jawapan untuk Baling</span>
+          </div>
+
+          <div class="dart-stage-wrap">
+            <canvas id="dartboard-canvas" aria-label="Papan dart 3D interaktif A, B, C dan D"></canvas>
+            <div class="dart-banner" id="dart-status-banner">
+              Pilih jawapan A, B, C, atau D untuk melancarkan balingan dart!
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Pilih Jawapan Objektif (Pilihan Dirawakkan)</label>
+            <div class="options-grid" id="options-container"></div>
+          </div>
+
+          <div id="answer-feedback" class="feedback-box" aria-live="polite">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+              <strong id="feedback-title"></strong>
+              <span class="badge" id="feedback-points"></span>
+            </div>
+            <p id="feedback-explanation" style="margin: 0; font-size: 0.95rem;"></p>
+            <div>
+              <button type="button" class="btn btn-primary" id="btn-next-question" onclick="advanceGame()">
+                <span>Soalan Seterusnya</span>
+                <i data-lucide="arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MINI-GAME SELINGAN BALLOON POP -->
+    <section id="view-balloon" class="view" aria-labelledby="balloon-title">
+      <div class="card card-grape" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <span class="label-voice">Selingan Karnival</span>
+            <h2 id="balloon-title">Balloon Pop Warna-Warni!</h2>
+            <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+              Pecahkan belon yang terapung sebelum masa tamat untuk mengumpul mata bonus karnival (+2 Mata setiap belon).
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <span class="badge badge-warning tabular" id="balloon-timer">Masa: 12s</span>
+            <span class="badge badge-positive tabular" id="balloon-bonus">Bonus: +0 Mata</span>
+          </div>
+        </div>
+
+        <div class="balloon-arena" id="balloon-arena" aria-label="Kawasan permainan Balloon Pop"></div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <span id="balloon-status-text" style="font-weight: 600; color: var(--on-surface-variant);">
+            Klik atau ketik belon sebanyak mungkin!
+          </span>
+          <button type="button" class="btn btn-primary" id="btn-balloon-continue" onclick="finishBalloonGame()">
+            <span id="balloon-continue-label">Langkau &amp; Sambung Kuiz</span>
+            <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SIJIL PENCAPAIAN MURID -->
+    <section id="view-result" class="view" aria-labelledby="result-title">
+      <div class="hero-panel">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <span class="label-voice">Cabaran Tamat</span>
+            <h2 class="display" id="result-title" style="font-size: var(--headline-size);">Sijil Pencapaian <em>Cartes</em></h2>
+          </div>
+          <span class="badge badge-positive" id="result-tp-badge">TP6</span>
+        </div>
+
+        <div id="ambassador-unlock-box" class="ambassador-card" style="display: none;">
+          <div class="ambassador-seal" aria-hidden="true">
+            <i data-lucide="crown" style="width: 34px; height: 34px;"></i>
+          </div>
+          <div>
+            <span class="badge badge-warning">Anugerah Khas Mahkota</span>
+            <h3 style="margin-top: var(--space-xs);">Lencana Duta Istana Cartes Dibuka!</h3>
+            <p style="margin: var(--space-xs) 0 0;">
+              Tahniah! Anda berjaya menamatkan cabaran Pangkat Mahkota (TP5–TP6) dengan cemerlang.
+            </p>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="card">
+            <span class="label-voice">Murid &amp; Pangkat</span>
+            <h3 id="res-name" style="margin-top: var(--space-xs);">—</h3>
+            <p id="res-meta" style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">—</p>
+          </div>
+          <div class="card card-sky">
+            <span class="label-voice">Jumlah Skor</span>
+            <div class="tabular" id="res-score" style="font-size: 2rem; font-weight: 900; color: var(--primary);">0</div>
+            <p id="res-bonus-note" style="margin: 0; color: var(--on-surface-variant);">Termasuk bonus karnival</p>
+          </div>
+          <div class="card card-grape">
+            <span class="label-voice">Ketepatan Soalan</span>
+            <div class="tabular" id="res-accuracy" style="font-size: 2rem; font-weight: 900;">0%</div>
+            <p id="res-correct-count" style="margin: 0; color: var(--on-surface-variant);">0 / 10 Betul</p>
+          </div>
+          <div class="card">
+            <span class="label-voice">Tahap Penguasaan DSKP</span>
+            <div id="res-tp" style="font-size: 2rem; font-weight: 900; color: var(--secondary);">TP3</div>
+            <p id="res-tp-desc" style="margin: 0; color: var(--on-surface-variant); font-size: 0.875rem;">—</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Ringkasan Jawapan Soalan</label>
+          <div id="result-breakdown" style="display: flex; flex-wrap: wrap; gap: var(--space-sm);"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="goToView('mode')">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Main Pangkat Lain</span>
+          </button>
+          <button type="button" class="btn btn-soft" onclick="goToView('home')">
+            <i data-lucide="home" aria-hidden="true"></i>
+            <span>Muka Hadapan</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: DASHBOARD MOD GURU -->
+    <section id="view-teacher" class="view" aria-labelledby="teacher-title">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+        <div>
+          <span class="label-voice">Mod Guru • PBD Matematik Tingkatan 2</span>
+          <h2 id="teacher-title">Dashboard Laporan Prestasi Murid</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-primary" onclick="downloadTeacherCsv()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Muat Turun Laporan Excel (CSV)</span>
+          </button>
+          <button type="button" class="btn btn-soft" id="btn-clear-records" onclick="clearTeacherRecords(this)">
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            <span>Padam Rekod</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="goToView('mode')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Keluar Mod Guru</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="teacher-action-msg" class="inline-msg success" role="status"></div>
+
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="label-voice">Jumlah Percubaan</span>
+          <div class="tabular" id="kpi-total-students" style="font-size: 2rem; font-weight: 900; color: var(--primary);">0</div>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Rekod tugasan selesai</span>
+        </div>
+        <div class="card card-sky">
+          <span class="label-voice">Purata Skor</span>
+          <div class="tabular" id="kpi-avg-score" style="font-size: 2rem; font-weight: 900;">0</div>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Mata keseluruhan</span>
+        </div>
+        <div class="card card-grape">
+          <span class="label-voice">Purata Ketepatan</span>
+          <div class="tabular" id="kpi-avg-acc" style="font-size: 2rem; font-weight: 900;">0%</div>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Jawapan tepat</span>
+        </div>
+        <div class="card card-gold">
+          <span class="label-voice">Duta Istana Cartes</span>
+          <div class="tabular" id="kpi-duta-count" style="font-size: 2rem; font-weight: 900; color: var(--gold);">0</div>
+          <span style="font-size: 0.875rem; color: var(--on-surface-variant);">Pemegang Lencana Mahkota</span>
+        </div>
+      </div>
+
+      <div class="card" style="display: grid; gap: var(--space-md);">
+        <div class="teacher-controls">
+          <div class="field">
+            <label for="teacher-search">Cari Nama atau Kelas Murid</label>
+            <input type="text" id="teacher-search" class="input" oninput="renderTeacherTable()">
+          </div>
+          <div class="field">
+            <label for="teacher-rank-filter">Tapis Mengikut Pangkat</label>
+            <select id="teacher-rank-filter" class="input" onchange="renderTeacherTable()">
+              <option value="Semua">Semua Pangkat</option>
+              <option value="Satria">Satria (TP3)</option>
+              <option value="Panglima">Panglima (TP4)</option>
+              <option value="Mahkota">Mahkota (TP5–TP6)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="teacher-empty-state" style="padding: var(--space-xl); text-align: center; background: var(--surface-container); border-radius: var(--rounded); display: none;">
+          <h3>Belum Ada Rekod Prestasi Murid</h3>
+          <p style="margin: var(--space-sm) auto var(--space-md); max-width: 52ch; color: var(--on-surface-variant);">
+            Rekod akan disimpan secara automatik ke papan pemuka ini sebaik sahaja murid menamatkan cabaran dalam Mod Murid.
+          </p>
+          <button type="button" class="btn btn-primary" onclick="goToView('mode')">
+            <span>Pergi ke Mod Murid</span>
+          </button>
+        </div>
+
+        <div class="table-wrap" id="teacher-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>Pangkat</th>
+                <th>Skor</th>
+                <th>Bilangan Betul</th>
+                <th>TP</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =====================================================================
+       1. BANK SOALAN TERBEZA DSKP 7.1.4 (TINGKATAN 2)
+       ===================================================================== */
+    const QUESTION_BANK = {
+      Satria: [
+        {
+          id: `S1`,
+          tp: `TP3`,
+          prompt: `Menara pengawal A terletak di (2, 3) dan Menara B terletak di (8, 3). Hitung jarak mengufuk antara Menara A dan Menara B.`,
+          points: [
+            { label: `A`, x: 2, y: 3 },
+            { label: `B`, x: 8, y: 3 }
+          ],
+          segmentType: `horizontal`,
+          correct: `6 unit`,
+          distractors: [`5 unit`, `10 unit`, `3 unit`],
+          explanation: `Kedua-dua titik mempunyai koordinat-y yang sama (y = 3). Jarak mengufuk = |8 − 2| = 6 unit.`
+        },
+        {
+          id: `S2`,
+          tp: `TP3`,
+          prompt: `Gerai P berada pada (2, 1) manakala Gerai Q berada pada (2, 8). Berapakah jarak mencancang dari Gerai P ke Gerai Q?`,
+          points: [
+            { label: `P`, x: 2, y: 1 },
+            { label: `Q`, x: 2, y: 8 }
+          ],
+          segmentType: `vertical`,
+          correct: `7 unit`,
+          distractors: [`9 unit`, `6 unit`, `4 unit`],
+          explanation: `Kedua-dua titik mempunyai koordinat-x yang sama (x = 2). Jarak mencancang = |8 − 1| = 7 unit.`
+        },
+        {
+          id: `S3`,
+          tp: `TP3`,
+          prompt: `Pintu Gerbang C berada di (−3, 4) dan Pintu D berada di (5, 4). Hitung jarak lurus antara C dan D.`,
+          points: [
+            { label: `C`, x: -3, y: 4 },
+            { label: `D`, x: 5, y: 4 }
+          ],
+          segmentType: `horizontal`,
+          correct: `8 unit`,
+          distractors: [`2 unit`, `9 unit`, `4 unit`],
+          explanation: `Koordinat-y adalah sama (y = 4). Jarak CD = |5 − (−3)| = 5 + 3 = 8 unit.`
+        },
+        {
+          id: `S4`,
+          tp: `TP3`,
+          prompt: `Pentas karnival E terletak di (−4, −3) dan Pentas F terletak di (−4, 6). Tentukan jarak antara Pentas E dan Pentas F.`,
+          points: [
+            { label: `E`, x: -4, y: -3 },
+            { label: `F`, x: -4, y: 6 }
+          ],
+          segmentType: `vertical`,
+          correct: `9 unit`,
+          distractors: [`3 unit`, `8 unit`, `10 unit`],
+          explanation: `Koordinat-x adalah sama (x = −4). Jarak EF = |6 − (−3)| = 6 + 3 = 9 unit.`
+        },
+        {
+          id: `S5`,
+          tp: `TP3`,
+          prompt: `Kiosk G(−6, −1) dan Kiosk H(−1, −1) berada dalam sukuan ketiga. Cari jarak antara Kiosk G dengan Kiosk H.`,
+          points: [
+            { label: `G`, x: -6, y: -1 },
+            { label: `H`, x: -1, y: -1 }
+          ],
+          segmentType: `horizontal`,
+          correct: `5 unit`,
+          distractors: [`7 unit`, `6 unit`, `4 unit`],
+          explanation: `Kedua-dua titik terletak pada y = −1. Jarak GH = |−1 − (−6)| = 5 unit.`
+        },
+        {
+          id: `S6`,
+          tp: `TP3`,
+          prompt: `Taman Permainan J(4, −4) dan Dataran K(4, 0) dihubungkan oleh laluan lurus. Hitung jarak JK.`,
+          points: [
+            { label: `J`, x: 4, y: -4 },
+            { label: `K`, x: 4, y: 0 }
+          ],
+          segmentType: `vertical`,
+          correct: `4 unit`,
+          distractors: [`8 unit`, `2 unit`, `5 unit`],
+          explanation: `Koordinat-x adalah sama (x = 4). Jarak mencancang JK = |0 − (−4)| = 4 unit.`
+        },
+        {
+          id: `S7`,
+          tp: `TP3`,
+          prompt: `Jambatan L(−5, 2) merentasi paksi-y menuju ke Menara M(6, 2). Berapakah panjang jambatan LM?`,
+          points: [
+            { label: `L`, x: -5, y: 2 },
+            { label: `M`, x: 6, y: 2 }
+          ],
+          segmentType: `horizontal`,
+          correct: `11 unit`,
+          distractors: [`1 unit`, `10 unit`, `9 unit`],
+          explanation: `Koordinat-y adalah sama (y = 2). Jarak LM = |6 − (−5)| = 6 + 5 = 11 unit.`
+        },
+        {
+          id: `S8`,
+          tp: `TP3`,
+          prompt: `Tapak N(0, −5) dan Puncak P(0, 5) terletak pada paksi-y. Hitung jarak antara titik N dan P.`,
+          points: [
+            { label: `N`, x: 0, y: -5 },
+            { label: `P`, x: 0, y: 5 }
+          ],
+          segmentType: `vertical`,
+          correct: `10 unit`,
+          distractors: [`5 unit`, `0 unit`, `12 unit`],
+          explanation: `Kedua-dua titik berada pada paksi-y (x = 0). Jarak NP = |5 − (−5)| = 10 unit.`
+        },
+        {
+          id: `S9`,
+          tp: `TP3`,
+          prompt: `Astaka R(−3, −5) dan Gerai S(9, −5) disambung dengan tali bendera. Hitung panjang tali bendera RS.`,
+          points: [
+            { label: `R`, x: -3, y: -5 },
+            { label: `S`, x: 9, y: -5 }
+          ],
+          segmentType: `horizontal`,
+          correct: `12 unit`,
+          distractors: [`6 unit`, `10 unit`, `14 unit`],
+          explanation: `Koordinat-y adalah sama (y = −5). Jarak RS = |9 − (−3)| = 12 unit.`
+        },
+        {
+          id: `S10`,
+          tp: `TP3`,
+          prompt: `Kubu T(5, −2) dan Pintu U(5, 1) berada pada garis mencancang yang sama. Hitung jarak TU.`,
+          points: [
+            { label: `T`, x: 5, y: -2 },
+            { label: `U`, x: 5, y: 1 }
+          ],
+          segmentType: `vertical`,
+          correct: `3 unit`,
+          distractors: [`1 unit`, `4 unit`, `7 unit`],
+          explanation: `Koordinat-x adalah sama (x = 5). Jarak mencancang TU = |1 − (−2)| = 3 unit.`
+        }
+      ],
+      Panglima: [
+        {
+          id: `P1`,
+          tp: `TP4`,
+          prompt: `Kabel Zipline dipasang dari titik A(1, 2) ke titik B(4, 6). Hitung panjang kabel Zipline AB menggunakan rumus jarak.`,
+          points: [
+            { label: `A`, x: 1, y: 2 },
+            { label: `B`, x: 4, y: 6 }
+          ],
+          segmentType: `slant`,
+          correct: `5 unit`,
+          distractors: [`7 unit`, `6 unit`, `4.5 unit`],
+          explanation: `dx = 4 − 1 = 3, dy = 6 − 2 = 4. Jarak AB = √(3² + 4²) = √(9 + 16) = √25 = 5 unit.`
+        },
+        {
+          id: `P2`,
+          tp: `TP4`,
+          prompt: `Hitung jarak condong di antara Menara P(2, 1) dan Menara Q(8, 9) pada satah Cartes.`,
+          points: [
+            { label: `P`, x: 2, y: 1 },
+            { label: `Q`, x: 8, y: 9 }
+          ],
+          segmentType: `slant`,
+          correct: `10 unit`,
+          distractors: [`14 unit`, `8.5 unit`, `12 unit`],
+          explanation: `dx = 8 − 2 = 6, dy = 9 − 1 = 8. Jarak PQ = √(6² + 8²) = √(36 + 64) = √100 = 10 unit.`
+        },
+        {
+          id: `P3`,
+          tp: `TP4`,
+          prompt: `Sebuah peluncur bergerak terus dari C(−2, 1) ke D(3, 13). Cari jarak yang dilalui oleh peluncur tersebut.`,
+          points: [
+            { label: `C`, x: -2, y: 1 },
+            { label: `D`, x: 3, y: 13 }
+          ],
+          segmentType: `slant`,
+          correct: `13 unit`,
+          distractors: [`17 unit`, `11 unit`, `15 unit`],
+          explanation: `dx = 3 − (−2) = 5, dy = 13 − 1 = 12. Jarak CD = √(5² + 12²) = √169 = 13 unit.`
+        },
+        {
+          id: `P4`,
+          tp: `TP4`,
+          prompt: `Tentukan jarak antara titik E(1, 7) dan titik F(5, 1) betul kepada dua tempat perpuluhan.`,
+          points: [
+            { label: `E`, x: 1, y: 7 },
+            { label: `F`, x: 5, y: 1 }
+          ],
+          segmentType: `slant`,
+          correct: `7.21 unit`,
+          distractors: [`10 unit`, `6.32 unit`, `8.06 unit`],
+          explanation: `dx = 5 − 1 = 4, dy = 1 − 7 = −6. Jarak EF = √(4² + (−6)²) = √52 ≈ 7.21 unit.`
+        },
+        {
+          id: `P5`,
+          tp: `TP4`,
+          prompt: `Hitung jarak di antara titik G(−1, 2) dan titik H(2, 4) betul kepada dua tempat perpuluhan.`,
+          points: [
+            { label: `G`, x: -1, y: 2 },
+            { label: `H`, x: 2, y: 4 }
+          ],
+          segmentType: `slant`,
+          correct: `3.61 unit`,
+          distractors: [`5 unit`, `4.24 unit`, `2.83 unit`],
+          explanation: `dx = 2 − (−1) = 3, dy = 4 − 2 = 2. Jarak GH = √(3² + 2²) = √13 ≈ 3.61 unit.`
+        },
+        {
+          id: `P6`,
+          tp: `TP4`,
+          prompt: `Laluan udara lurus menghubungkan titik J(−4, −3) ke titik K(5, 9). Berapakah jarak laluan JK?`,
+          points: [
+            { label: `J`, x: -4, y: -3 },
+            { label: `K`, x: 5, y: 9 }
+          ],
+          segmentType: `slant`,
+          correct: `15 unit`,
+          distractors: [`21 unit`, `12.5 unit`, `18 unit`],
+          explanation: `dx = 5 − (−4) = 9, dy = 9 − (−3) = 12. Jarak JK = √(9² + 12²) = √225 = 15 unit.`
+        },
+        {
+          id: `P7`,
+          tp: `TP4`,
+          prompt: `Hitung jarak antara khemah L(−2, 5) dan pentas M(3, 0) betul kepada dua tempat perpuluhan.`,
+          points: [
+            { label: `L`, x: -2, y: 5 },
+            { label: `M`, x: 3, y: 0 }
+          ],
+          segmentType: `slant`,
+          correct: `7.07 unit`,
+          distractors: [`10 unit`, `5 unit`, `8.66 unit`],
+          explanation: `dx = 3 − (−2) = 5, dy = 0 − 5 = −5. Jarak LM = √(5² + (−5)²) = √50 ≈ 7.07 unit.`
+        },
+        {
+          id: `P8`,
+          tp: `TP4`,
+          prompt: `Cari jarak lurus antara titik N(−5, −2) dan titik P(−1, 5) betul kepada dua tempat perpuluhan.`,
+          points: [
+            { label: `N`, x: -5, y: -2 },
+            { label: `P`, x: -1, y: 5 }
+          ],
+          segmentType: `slant`,
+          correct: `8.06 unit`,
+          distractors: [`11 unit`, `7.28 unit`, `9.22 unit`],
+          explanation: `dx = −1 − (−5) = 4, dy = 5 − (−2) = 7. Jarak NP = √(4² + 7²) = √65 ≈ 8.06 unit.`
+        },
+        {
+          id: `P9`,
+          tp: `TP4`,
+          prompt: `Hitung jarak antara gerai R(0, 5) dan gerai S(6, 2) betul kepada dua tempat perpuluhan.`,
+          points: [
+            { label: `R`, x: 0, y: 5 },
+            { label: `S`, x: 6, y: 2 }
+          ],
+          segmentType: `slant`,
+          correct: `6.71 unit`,
+          distractors: [`9 unit`, `5.83 unit`, `7.42 unit`],
+          explanation: `dx = 6 − 0 = 6, dy = 2 − 5 = −3. Jarak RS = √(6² + (−3)²) = √45 ≈ 6.71 unit.`
+        },
+        {
+          id: `P10`,
+          tp: `TP4`,
+          prompt: `Tentukan jarak antara T(−2, 6) dan U(6, −1) betul kepada dua tempat perpuluhan.`,
+          points: [
+            { label: `T`, x: -2, y: 6 },
+            { label: `U`, x: 6, y: -1 }
+          ],
+          segmentType: `slant`,
+          correct: `10.63 unit`,
+          distractors: [`15 unit`, `9.43 unit`, `11.18 unit`],
+          explanation: `dx = 6 − (−2) = 8, dy = −1 − 6 = −7. Jarak TU = √(8² + (−7)²) = √113 ≈ 10.63 unit.`
+        }
+      ],
+      Mahkota: [
+        {
+          id: `M1`,
+          tp: `TP5`,
+          prompt: `Tiga menara kawalan istana terletak di A(1, 2), B(5, 2) dan C(1, 5). Hitung perimeter laluan segi tiga ABC.`,
+          points: [
+            { label: `A`, x: 1, y: 2 },
+            { label: `B`, x: 5, y: 2 },
+            { label: `C`, x: 1, y: 5 }
+          ],
+          segmentType: `polygon`,
+          hintAnchor: [{ x: 1, y: 2 }, { x: 5, y: 2 }, { x: 1, y: 5 }],
+          correct: `12 unit`,
+          distractors: [`10 unit`, `14 unit`, `15 unit`],
+          explanation: `AB = 4 unit, AC = 3 unit, dan BC = √(4² + 3²) = 5 unit. Perimeter ΔABC = 4 + 3 + 5 = 12 unit.`
+        },
+        {
+          id: `M2`,
+          tp: `TP5`,
+          prompt: `Jarak lurus antara Menara P(2, 3) dan Menara Q(x, 7) ialah 5 unit, dengan Q di sebelah kanan P (x > 2). Cari nilai koordinat x bagi Q.`,
+          points: [
+            { label: `P`, x: 2, y: 3 }
+          ],
+          missingGuide: { axis: `y`, value: 7, targetLabel: `Q(x, 7)`, mysteryX: 5, mysteryY: 7 },
+          segmentType: `missingX`,
+          correct: `x = 5`,
+          distractors: [`x = 7`, `x = 4`, `x = 6`],
+          explanation: `√((x − 2)² + (7 − 3)²) = 5 → (x − 2)² + 16 = 25 → (x − 2)² = 9. Kerana x > 2, x − 2 = 3, maka x = 5.`
+        },
+        {
+          id: `M3`,
+          tp: `TP6`,
+          prompt: `Jambatan terus dibina dari Pentas M(−2, 1) ke Istana N(4, 9), manakala laluan jalan kaki melalui gerai K(4, 1). Berapakah jarak yang dijimatkan melalui jambatan terus MN berbanding M → K → N?`,
+          points: [
+            { label: `M`, x: -2, y: 1 },
+            { label: `K`, x: 4, y: 1 },
+            { label: `N`, x: 4, y: 9 }
+          ],
+          segmentType: `polygon`,
+          hintAnchor: [{ x: -2, y: 1 }, { x: 4, y: 1 }, { x: 4, y: 9 }],
+          correct: `4 unit`,
+          distractors: [`10 unit`, `6 unit`, `2 unit`],
+          explanation: `Laluan kaki M→K→N = 6 + 8 = 14 unit. Jambatan MN = √(6² + 8²) = 10 unit. Jarak dijimatkan = 14 − 10 = 4 unit.`
+        },
+        {
+          id: `M4`,
+          tp: `TP5`,
+          prompt: `Tapak ekspo karnival berbentuk segi empat selari mempunyai bucu P(0, 0), Q(4, 3), R(9, 3) dan S(5, 0). Hitung perimeter tapak PQRS.`,
+          points: [
+            { label: `P`, x: 0, y: 0 },
+            { label: `Q`, x: 4, y: 3 },
+            { label: `R`, x: 9, y: 3 },
+            { label: `S`, x: 5, y: 0 }
+          ],
+          segmentType: `polygon`,
+          hintAnchor: [{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 3 }],
+          correct: `20 unit`,
+          distractors: [`16 unit`, `24 unit`, `18 unit`],
+          explanation: `PQ = √(4² + 3²) = 5 unit, QR = 9 − 4 = 5 unit, RS = 5 unit, SP = 5 unit. Perimeter = 5 + 5 + 5 + 5 = 20 unit.`
+        },
+        {
+          id: `M5`,
+          tp: `TP6`,
+          prompt: `Pada satah Cartes berskala 1 unit = 2 km, stesen R(−3, −1) menghantar bekalan ke khemah S(3, y) dengan y < −1. Jika jarak sebenar RS ialah 20 km, cari nilai y.`,
+          points: [
+            { label: `R`, x: -3, y: -1 }
+          ],
+          missingGuide: { axis: `x`, value: 3, targetLabel: `S(3, y)`, mysteryX: 3, mysteryY: -9 },
+          segmentType: `missingY`,
+          correct: `y = −9`,
+          distractors: [`y = −7`, `y = −11`, `y = −5`],
+          explanation: `20 km ÷ 2 km = 10 unit. √((3 − (−3))² + (y + 1)²) = 10 → 36 + (y + 1)² = 100 → (y + 1)² = 64. Kerana y < −1, y + 1 = −8, maka y = −9.`
+        }
+      ]
+    };
+
+    const TP_DESCRIPTIONS = {
+      TP1: `Mengenal pasti nilai koordinat dan rumus jarak asas.`,
+      TP2: `Menerangkan cara menentukan jarak antara dua titik.`,
+      TP3: `Menyelesaikan soalan jarak mengufuk dan mencancang dengan langkah betul.`,
+      TP4: `Menyelesaikan masalah jarak condong menggunakan rumus jarak secara tepat.`,
+      TP5: `Menyelesaikan masalah rutin kompleks melibatkan perimeter poligon atau koordinat terabai.`,
+      TP6: `Menyelesaikan masalah bukan rutin secara kreatif dan menjustifikasikan strategi penyelesaian.`
+    };
+
+    /* =====================================================================
+       2. GLOBAL STATE
+       ===================================================================== */
+    const appState = {
+      currentView: `home`,
+      soundEnabled: true,
+      selectedRank: `Satria`,
+      studentName: ``,
+      studentClass: ``,
+      questions: [],
+      questionIndex: 0,
+      shuffledOptions: [],
+      answered: false,
+      hintVisible: false,
+      score: 0,
+      bonusScore: 0,
+      correctCount: 0,
+      history: [],
+      balloonPlayed: false,
+      balloonTimerId: null,
+      balloonSpawnId: null,
+      balloonRemaining: 12,
+      studentRecords: []
+    };
+
+    /* =====================================================================
+       3. WEB AUDIO SYNTHESIS (NO EXTERNAL AUDIO FILES)
+       ===================================================================== */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!appState.soundEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === `suspended`) {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, startDelay) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime + (startDelay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(volume || 0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playDartThrowSound() {
+      playTone(380, 0.12, `triangle`, 0.09, 0);
+      playTone(130, 0.1, `sine`, 0.15, 0.38);
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, `triangle`, 0.12, 0.42);
+      playTone(659.25, 0.14, `triangle`, 0.12, 0.54);
+      playTone(783.99, 0.24, `triangle`, 0.14, 0.66);
+    }
+
+    function playWrongSound() {
+      playTone(260, 0.18, `sawtooth`, 0.07, 0.42);
+      playTone(210, 0.24, `sawtooth`, 0.07, 0.58);
+    }
+
+    function playBalloonPopSound() {
+      playTone(640, 0.08, `sine`, 0.13, 0);
+      playTone(880, 0.07, `triangle`, 0.09, 0.03);
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      const btn = document.getElementById(`btn-sound`);
+      const lbl = document.getElementById(`sound-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.soundEnabled ? `true` : `false`);
+      if (lbl) lbl.textContent = appState.soundEnabled ? `Bunyi: Hidup` : `Bunyi: Senyap`;
+      if (appState.soundEnabled) playTone(520, 0.1, `sine`, 0.08, 0);
+    }
+
+    /* =====================================================================
+       4. NAVIGATION & PERSISTENCE (notebookAppApi)
+       ===================================================================== */
+    function goToView(viewName) {
+      stopBalloonTimers();
+      appState.currentView = viewName;
+
+      const views = document.querySelectorAll(`.view`);
+      views.forEach(function (v) { v.classList.remove(`active`); });
+
+      const target = document.getElementById(`view-` + viewName);
+      if (target) target.classList.add(`active`);
+
+      const homeNavBtn = document.getElementById(`btn-home-nav`);
+      if (homeNavBtn) {
+        homeNavBtn.style.display = viewName === `home` ? `none` : `inline-flex`;
+      }
+
+      const statusPill = document.getElementById(`top-status-pill`);
+      if (statusPill) {
+        const labelMap = {
+          home: `Tema Karnival 3D`,
+          mode: `Pemilihan Mod`,
+          game: `Arena Papan Dart 3D`,
+          balloon: `Selingan Balloon Pop`,
+          result: `Sijil Pencapaian`,
+          teacher: `Dashboard Mod Guru`
+        };
+        statusPill.textContent = labelMap[viewName] || `Istana Cartes`;
+      }
+
+      if (viewName === `game`) {
+        resizeDartboardScene();
+      }
+      if (viewName === `teacher`) {
+        renderTeacherDashboard();
+      }
+      if (viewName === `home`) {
+        updateHomeRecordCount();
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function updateHomeRecordCount() {
+      const el = document.getElementById(`home-record-count`);
+      if (!el) return;
+      const n = appState.studentRecords.length;
+      el.textContent = n + ` Rekod Tersimpan`;
+    }
+
+    async function persistRecords() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            studentRecords: appState.studentRecords
+          });
+        }
+      } catch (err) {
+        /* ignore persistence error silently */
+      }
+    }
+
+    async function initApp() {
+      initCarnivalBackground3D();
+      initDartboard3D();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && Array.isArray(saved.studentRecords)) {
+            appState.studentRecords = saved.studentRecords;
+          }
+        }
+      } catch (err) {
+        /* default empty state */
+      }
+
+      updateHomeRecordCount();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    /* =====================================================================
+       5. MODE SELECTION & TEACHER PIN
+       ===================================================================== */
+    function selectRank(rank) {
+      appState.selectedRank = rank;
+      const cards = document.querySelectorAll(`.rank-card`);
+      cards.forEach(function (card) {
+        const isMatch = card.getAttribute(`data-rank`) === rank;
+        card.setAttribute(`aria-pressed`, isMatch ? `true` : `false`);
+      });
+    }
+
+    function startStudentMission() {
+      const nameInput = document.getElementById(`student-name`);
+      const classInput = document.getElementById(`student-class`);
+      const msgEl = document.getElementById(`student-form-msg`);
+
+      const nameVal = nameInput ? nameInput.value.trim() : ``;
+      const classVal = classInput ? classInput.value.trim() : ``;
+
+      if (!nameVal || !classVal) {
+        if (msgEl) {
+          msgEl.textContent = `Sila lengkapkan Nama Penuh Murid dan Kelas sebelum memulakan cabaran.`;
+          msgEl.classList.add(`visible`);
+        }
+        return;
+      }
+
+      if (msgEl) {
+        msgEl.textContent = ``;
+        msgEl.classList.remove(`visible`);
+      }
+
+      appState.studentName = nameVal;
+      appState.studentClass = classVal;
+      appState.questions = QUESTION_BANK[appState.selectedRank].slice();
+      appState.questionIndex = 0;
+      appState.score = 0;
+      appState.bonusScore = 0;
+      appState.correctCount = 0;
+      appState.history = [];
+      appState.balloonPlayed = false;
+
+      goToView(`game`);
+      loadQuestion();
+    }
+
+    function verifyTeacherPin() {
+      const pinInput = document.getElementById(`teacher-pin`);
+      const msgEl = document.getElementById(`teacher-pin-msg`);
+      const pinVal = pinInput ? pinInput.value.trim() : ``;
+
+      if (pinVal !== `1234`) {
+        if (msgEl) {
+          msgEl.textContent = `PIN tidak sah. Sila masukkan PIN guru yang betul (1234) dan cuba semula.`;
+          msgEl.classList.add(`visible`);
+        }
+        return;
+      }
+
+      if (msgEl) {
+        msgEl.textContent = ``;
+        msgEl.classList.remove(`visible`);
+      }
+      if (pinInput) pinInput.value = ``;
+      goToView(`teacher`);
+    }
+
+    /* =====================================================================
+       6. GAMEPLAY, RANDOMIZED OPTIONS, & CARTESIAN PLANE SVG
+       ===================================================================== */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function updateHud() {
+      const total = appState.questions.length;
+      const currentNum = Math.min(appState.questionIndex + 1, total);
+
+      const hudStudent = document.getElementById(`hud-student`);
+      const hudRank = document.getElementById(`hud-rank`);
+      const hudProgText = document.getElementById(`hud-progress-text`);
+      const hudProgBar = document.getElementById(`hud-progress-bar`);
+      const hudScore = document.getElementById(`hud-score`);
+      const hudCorrect = document.getElementById(`hud-correct`);
+
+      if (hudStudent) hudStudent.textContent = appState.studentName + ` (` + appState.studentClass + `)`;
+      if (hudRank) hudRank.textContent = appState.selectedRank;
+      if (hudProgText) hudProgText.textContent = `Soalan ` + currentNum + ` / ` + total;
+      if (hudProgBar) hudProgBar.style.width = Math.round(((appState.questionIndex) / total) * 100) + `%`;
+      if (hudScore) hudScore.textContent = (appState.score + appState.bonusScore) + ` Mata`;
+      if (hudCorrect) hudCorrect.textContent = appState.correctCount + ` Betul`;
+    }
+
+    function loadQuestion() {
+      const q = appState.questions[appState.questionIndex];
+      if (!q) return;
+
+      appState.answered = false;
+      appState.hintVisible = false;
+
+      updateHud();
+
+      const tpBadge = document.getElementById(`question-tp-badge`);
+      const heading = document.getElementById(`question-heading`);
+      const hintBtn = document.getElementById(`btn-hint`);
+      const hintNote = document.getElementById(`hint-note`);
+      const feedbackBox = document.getElementById(`answer-feedback`);
+      const banner = document.getElementById(`dart-status-banner`);
+
+      if (tpBadge) tpBadge.textContent = `Soalan ` + (appState.questionIndex + 1) + ` • ` + q.tp;
+      if (heading) heading.textContent = q.prompt;
+      if (hintBtn) hintBtn.setAttribute(`aria-pressed`, `false`);
+      if (hintNote) hintNote.classList.remove(`visible`);
+      if (feedbackBox) {
+        feedbackBox.classList.remove(`visible`, `is-correct`, `is-wrong`);
+      }
+      if (banner) {
+        banner.textContent = `Pilih jawapan A, B, C, atau D untuk melancarkan balingan dart!`;
+      }
+
+      resetDartProjectile();
+      renderCartesianPlane(q, false);
+
+      /* Randomize 4 options */
+      const rawOptions = [q.correct].concat(q.distractors);
+      appState.shuffledOptions = shuffleArray(rawOptions);
+
+      const letters = [`A`, `B`, `C`, `D`];
+      const optContainer = document.getElementById(`options-container`);
+      if (optContainer) {
+        optContainer.innerHTML = ``;
+        appState.shuffledOptions.forEach(function (optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.setAttribute(`data-idx`, String(idx));
+          btn.onclick = function () { submitChoice(idx); };
+
+          const keySpan = document.createElement(`span`);
+          keySpan.className = `option-key`;
+          keySpan.textContent = letters[idx];
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = optText;
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          optContainer.appendChild(btn);
+        });
+      }
+    }
+
+    function toggleTriangleHint() {
+      const q = appState.questions[appState.questionIndex];
+      if (!q) return;
+      appState.hintVisible = !appState.hintVisible;
+
+      const hintBtn = document.getElementById(`btn-hint`);
+      const hintNote = document.getElementById(`hint-note`);
+      if (hintBtn) hintBtn.setAttribute(`aria-pressed`, appState.hintVisible ? `true` : `false`);
+      if (hintNote) {
+        if (appState.hintVisible) hintNote.classList.add(`visible`);
+        else hintNote.classList.remove(`visible`);
+      }
+      renderCartesianPlane(q, appState.hintVisible);
+    }
+
+    function submitChoice(choiceIndex) {
+      if (appState.answered) return;
+      const q = appState.questions[appState.questionIndex];
+      if (!q) return;
+
+      appState.answered = true;
+      const chosenValue = appState.shuffledOptions[choiceIndex];
+      const isCorrect = chosenValue === q.correct;
+      const letters = [`A`, `B`, `C`, `D`];
+
+      const buttons = document.querySelectorAll(`#options-container .option-btn`);
+      buttons.forEach(function (btn, idx) {
+        btn.disabled = true;
+        if (idx === choiceIndex) {
+          btn.classList.add(isCorrect ? `selected-correct` : `selected-wrong`);
+        } else if (appState.shuffledOptions[idx] === q.correct) {
+          btn.classList.add(`selected-correct`);
+        }
+      });
+
+      const banner = document.getElementById(`dart-status-banner`);
+      if (banner) {
+        banner.textContent = `Dart dibaling ke sasaran ` + letters[choiceIndex] + `…`;
+      }
+
+      /* Launch automatic 3D dart throw immediately */
+      playDartThrowSound();
+      launchDartAnimation(choiceIndex, isCorrect, function () {
+        if (isCorrect) {
+          appState.score += 10;
+          appState.correctCount += 1;
+          playCorrectSound();
+        } else {
+          playWrongSound();
+        }
+
+        appState.history.push({
+          id: q.id,
+          tp: q.tp,
+          correct: isCorrect
+        });
+
+        updateHud();
+
+        if (banner) {
+          banner.textContent = isCorrect
+            ? `Sasaran ` + letters[choiceIndex] + ` — TEPAT SEKALI!`
+            : `Sasaran ` + letters[choiceIndex] + ` — TERSASAR! Jawapan tepat: ` + q.correct;
+        }
+
+        const feedbackBox = document.getElementById(`answer-feedback`);
+        const fbTitle = document.getElementById(`feedback-title`);
+        const fbPoints = document.getElementById(`feedback-points`);
+        const fbExpl = document.getElementById(`feedback-explanation`);
+        const nextBtn = document.getElementById(`btn-next-question`);
+
+        if (feedbackBox) {
+          feedbackBox.classList.remove(`is-correct`, `is-wrong`);
+          feedbackBox.classList.add(`visible`, isCorrect ? `is-correct` : `is-wrong`);
+        }
+        if (fbTitle) {
+          fbTitle.textContent = isCorrect ? `Jawapan Anda Tepat!` : `Kurang Tepat — Semak Langkah Ini`;
+        }
+        if (fbPoints) {
+          fbPoints.className = isCorrect ? `badge badge-positive` : `badge badge-error`;
+          fbPoints.textContent = isCorrect ? `+10 Mata` : `+0 Mata`;
+        }
+        if (fbExpl) {
+          fbExpl.textContent = q.explanation;
+        }
+
+        if (nextBtn) {
+          const isLast = appState.questionIndex >= appState.questions.length - 1;
+          const midPoint = Math.floor(appState.questions.length / 2) - 1;
+          let labelText = isLast ? `Lihat Sijil Pencapaian` : `Soalan Seterusnya`;
+          if (!appState.balloonPlayed && appState.questionIndex === midPoint) {
+            labelText = `Main Selingan Balloon Pop!`;
+          }
+          nextBtn.innerHTML = `<span>` + labelText + `</span><i data-lucide="arrow-right" aria-hidden="true"></i>`;
+          if (window.lucide && typeof window.lucide.createIcons === `function`) {
+            window.lucide.createIcons();
+          }
+        }
+      });
+    }
+
+    function advanceGame() {
+      const total = appState.questions.length;
+      const midPoint = Math.floor(total / 2) - 1;
+
+      if (!appState.balloonPlayed && appState.questionIndex === midPoint) {
+        appState.balloonPlayed = true;
+        appState.questionIndex += 1;
+        startBalloonGame();
+        return;
+      }
+
+      appState.questionIndex += 1;
+      if (appState.questionIndex >= total) {
+        completeLevel();
+      } else {
+        loadQuestion();
+      }
+    }
+
+    /* =====================================================================
+       7. 2D CARTESIAN PLANE SVG RENDERER (WITH STRICT HINT GUARDRAIL)
+       ===================================================================== */
+    function renderCartesianPlane(q, showHint) {
+      const svg = document.getElementById(`cartesian-svg`);
+      if (!svg) return;
+
+      const xs = [0];
+      const ys = [0];
+      q.points.forEach(function (pt) {
+        xs.push(pt.x);
+        ys.push(pt.y);
+      });
+      if (q.missingGuide) {
+        if (q.missingGuide.axis === `y`) {
+          ys.push(q.missingGuide.value);
+          xs.push(q.missingGuide.mysteryX);
+        } else {
+          xs.push(q.missingGuide.value);
+          ys.push(q.missingGuide.mysteryY);
+        }
+      }
+
+      let rawMinX = Math.min.apply(null, xs) - 2;
+      let rawMaxX = Math.max.apply(null, xs) + 2;
+      let rawMinY = Math.min.apply(null, ys) - 2;
+      let rawMaxY = Math.max.apply(null, ys) + 2;
+
+      const spanX = rawMaxX - rawMinX;
+      const spanY = rawMaxY - rawMinY;
+      const span = Math.max(spanX, spanY, 10);
+
+      const cx = Math.floor((rawMinX + rawMaxX) / 2);
+      const cy = Math.floor((rawMinY + rawMaxY) / 2);
+      const minX = cx - Math.floor(span / 2);
+      const maxX = minX + span;
+      const minY = cy - Math.floor(span / 2);
+      const maxY = minY + span;
+
+      const size = 420;
+      const pad = 34;
+      const plotSize = size - pad * 2;
+      const step = plotSize / span;
+
+      function toPxX(val) { return pad + (val - minX) * step; }
+      function toPxY(val) { return pad + (maxY - val) * step; }
+
+      const parts = [];
+      parts.push(`<defs>
+        <marker id="axis-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface)" />
+        </marker>
+      </defs>`);
+
+      /* Grid lines */
+      for (let gx = minX; gx <= maxX; gx++) {
+        const px = toPxX(gx).toFixed(2);
+        const isAxis = gx === 0;
+        parts.push(`<line x1="${px}" y1="${pad}" x2="${px}" y2="${size - pad}" stroke="${isAxis ? `var(--on-surface)` : `var(--outline-variant)`}" stroke-width="${isAxis ? 2 : 1}" ${isAxis ? `marker-start="url(#axis-arrow)" marker-end="url(#axis-arrow)"` : ``} />`);
+      }
+      for (let gy = minY; gy <= maxY; gy++) {
+        const py = toPxY(gy).toFixed(2);
+        const isAxis = gy === 0;
+        parts.push(`<line x1="${pad}" y1="${py}" x2="${size - pad}" y2="${py}" stroke="${isAxis ? `var(--on-surface)` : `var(--outline-variant)`}" stroke-width="${isAxis ? 2 : 1}" ${isAxis ? `marker-start="url(#axis-arrow)" marker-end="url(#axis-arrow)"` : ``} />`);
+      }
+
+      const ox = toPxX(0);
+      const oy = toPxY(0);
+
+      /* Axis tick labels */
+      const labelStep = span > 14 ? 2 : 1;
+      for (let gx = minX; gx <= maxX; gx++) {
+        if (gx === 0 || gx % labelStep !== 0) continue;
+        const px = toPxX(gx).toFixed(2);
+        const ly = Math.min(Math.max(oy + 14, pad + 12), size - pad + 14).toFixed(2);
+        parts.push(`<text x="${px}" y="${ly}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-surface-variant)">${gx}</text>`);
+      }
+      for (let gy = minY; gy <= maxY; gy++) {
+        if (gy === 0 || gy % labelStep !== 0) continue;
+        const py = toPxY(gy) + 3.5;
+        const lx = Math.min(Math.max(ox - 8, pad - 6), size - pad - 10).toFixed(2);
+        parts.push(`<text x="${lx}" y="${py.toFixed(2)}" text-anchor="end" font-size="10" font-weight="600" fill="var(--on-surface-variant)">${gy}</text>`);
+      }
+
+      /* Origin O(0,0) and axis names */
+      parts.push(`<text x="${(ox - 7).toFixed(2)}" y="${(oy + 14).toFixed(2)}" text-anchor="end" font-size="11" font-weight="800" fill="var(--on-surface)">O</text>`);
+      parts.push(`<text x="${size - pad + 12}" y="${(oy + 4).toFixed(2)}" font-size="13" font-weight="800" font-style="italic" fill="var(--on-surface)">x</text>`);
+      parts.push(`<text x="${(ox + 10).toFixed(2)}" y="${pad - 10}" font-size="13" font-weight="800" font-style="italic" fill="var(--on-surface)">y</text>`);
+
+      /* Main connecting geometry */
+      if (q.segmentType === `polygon` && q.points.length >= 3) {
+        const polyPts = q.points.map(function (pt) {
+          return toPxX(pt.x).toFixed(2) + `,` + toPxY(pt.y).toFixed(2);
+        }).join(` `);
+        parts.push(`<polygon points="${polyPts}" fill="var(--tertiary)" fill-opacity="0.14" stroke="var(--secondary)" stroke-width="2.5" stroke-linejoin="round" />`);
+      } else if (q.points.length === 2) {
+        const p1 = q.points[0];
+        const p2 = q.points[1];
+        parts.push(`<line x1="${toPxX(p1.x).toFixed(2)}" y1="${toPxY(p1.y).toFixed(2)}" x2="${toPxX(p2.x).toFixed(2)}" y2="${toPxY(p2.y).toFixed(2)}" stroke="var(--secondary)" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round" />`);
+      }
+
+      /* Missing coordinate guide line (does NOT reveal numeric answer) */
+      if (q.missingGuide) {
+        const mg = q.missingGuide;
+        if (mg.axis === `y`) {
+          const gy = toPxY(mg.value).toFixed(2);
+          parts.push(`<line x1="${pad}" y1="${gy}" x2="${size - pad}" y2="${gy}" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 5" />`);
+          parts.push(`<text x="${size - pad - 4}" y="${(Number(gy) - 7).toFixed(2)}" text-anchor="end" font-size="11" font-weight="700" fill="var(--secondary)">${mg.targetLabel}</text>`);
+        } else {
+          const gx = toPxX(mg.value).toFixed(2);
+          parts.push(`<line x1="${gx}" y1="${pad}" x2="${gx}" y2="${size - pad}" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 5" />`);
+          parts.push(`<text x="${(Number(gx) + 6).toFixed(2)}" y="${pad + 14}" text-anchor="start" font-size="11" font-weight="700" fill="var(--secondary)">${mg.targetLabel}</text>`);
+        }
+      }
+
+      /* SEGI TIGA BANTUAN / PETUNJUK — STRICTLY NO NUMERIC ANSWERS OR DISTANCES */
+      if (showHint) {
+        let ax, ay, bx, by;
+        if (q.hintAnchor && q.hintAnchor.length === 3) {
+          ax = q.hintAnchor[0].x; ay = q.hintAnchor[0].y;
+          const cxCorner = q.hintAnchor[1].x; const cyCorner = q.hintAnchor[1].y;
+          bx = q.hintAnchor[2].x; by = q.hintAnchor[2].y;
+          drawHelperTriangle(parts, toPxX, toPxY, ax, ay, cxCorner, cyCorner, bx, by);
+        } else if (q.missingGuide) {
+          const p = q.points[0];
+          const mg = q.missingGuide;
+          const cornerX = mg.axis === `y` ? mg.mysteryX : p.x;
+          const cornerY = mg.axis === `y` ? p.y : mg.mysteryY;
+          drawHelperTriangle(parts, toPxX, toPxY, p.x, p.y, cornerX, cornerY, mg.mysteryX, mg.mysteryY);
+        } else if (q.points.length === 2) {
+          const p1 = q.points[0];
+          const p2 = q.points[1];
+          if (p1.y === p2.y) {
+            /* Horizontal alignment guide only */
+            const yPx = toPxY(p1.y).toFixed(2);
+            const x1 = toPxX(p1.x).toFixed(2);
+            const x2 = toPxX(p2.x).toFixed(2);
+            const midX = ((Number(x1) + Number(x2)) / 2).toFixed(2);
+            parts.push(`<line x1="${x1}" y1="${yPx}" x2="${x2}" y2="${yPx}" stroke="var(--primary)" stroke-width="4" stroke-linecap="round" />`);
+            parts.push(`<rect x="${Number(midX) - 16}" y="${Number(yPx) - 24}" width="32" height="18" rx="9" fill="var(--primary)" />`);
+            parts.push(`<text x="${midX}" y="${Number(yPx) - 11}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary)">dx</text>`);
+          } else if (p1.x === p2.x) {
+            /* Vertical alignment guide only */
+            const xPx = toPxX(p1.x).toFixed(2);
+            const y1 = toPxY(p1.y).toFixed(2);
+            const y2 = toPxY(p2.y).toFixed(2);
+            const midY = ((Number(y1) + Number(y2)) / 2).toFixed(2);
+            parts.push(`<line x1="${xPx}" y1="${y1}" x2="${xPx}" y2="${y2}" stroke="var(--tertiary)" stroke-width="4" stroke-linecap="round" />`);
+            parts.push(`<rect x="${Number(xPx) + 8}" y="${Number(midY) - 9}" width="32" height="18" rx="9" fill="var(--secondary)" />`);
+            parts.push(`<text x="${Number(xPx) + 24}" y="${Number(midY) + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="var(--on-primary)">dy</text>`);
+          } else {
+            drawHelperTriangle(parts, toPxX, toPxY, p1.x, p1.y, p2.x, p1.y, p2.x, p2.y);
+          }
+        }
+      }
+
+      /* Plot points & coordinate labels */
+      q.points.forEach(function (pt) {
+        const px = toPxX(pt.x);
+        const py = toPxY(pt.y);
+        const dxOffset = pt.x >= (minX + maxX) / 2 ? -8 : 8;
+        const anchor = pt.x >= (minX + maxX) / 2 ? `end` : `start`;
+        const dyOffset = pt.y >= (minY + maxY) / 2 ? 15 : -10;
+        parts.push(`<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="6" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2" />`);
+        parts.push(`<rect x="${(anchor === `end` ? px + dxOffset - 58 : px + dxOffset - 4).toFixed(2)}" y="${(py + dyOffset - 11).toFixed(2)}" width="62" height="16" rx="8" fill="var(--surface-container-low)" fill-opacity="0.88" />`);
+        parts.push(`<text x="${(px + dxOffset).toFixed(2)}" y="${(py + dyOffset).toFixed(2)}" text-anchor="${anchor}" font-size="11" font-weight="800" fill="var(--on-surface)">${pt.label}(${pt.x}, ${pt.y})</text>`);
+      });
+
+      svg.innerHTML = parts.join(``);
+    }
+
+    function drawHelperTriangle(parts, toPxX, toPxY, x1, y1, cx, cy, x2, y2) {
+      const px1 = toPxX(x1);
+      const py1 = toPxY(y1);
+      const pcx = toPxX(cx);
+      const pcy = toPxY(cy);
+      const px2 = toPxX(x2);
+      const py2 = toPxY(y2);
+
+      /* Horizontal dx leg */
+      parts.push(`<line x1="${px1.toFixed(2)}" y1="${py1.toFixed(2)}" x2="${pcx.toFixed(2)}" y2="${pcy.toFixed(2)}" stroke="var(--primary)" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" />`);
+      /* Vertical dy leg */
+      parts.push(`<line x1="${pcx.toFixed(2)}" y1="${pcy.toFixed(2)}" x2="${px2.toFixed(2)}" y2="${py2.toFixed(2)}" stroke="var(--tertiary)" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" />`);
+
+      /* Right-angle corner square */
+      const sq = 10;
+      const sx = px1 < pcx ? -sq : sq;
+      const sy = py2 < pcy ? -sq : sq;
+      parts.push(`<path d="M ${(pcx + sx).toFixed(2)} ${pcy.toFixed(2)} L ${(pcx + sx).toFixed(2)} ${(pcy + sy).toFixed(2)} L ${pcx.toFixed(2)} ${(pcy + sy).toFixed(2)}" fill="none" stroke="var(--on-surface)" stroke-width="2" />`);
+
+      /* Purely symbolic labels dx & dy (NO numbers!) */
+      const midHorizX = (px1 + pcx) / 2;
+      const horizLabelY = py2 < pcy ? pcy + 16 : pcy - 8;
+      parts.push(`<rect x="${(midHorizX - 14).toFixed(2)}" y="${(horizLabelY - 11).toFixed(2)}" width="28" height="15" rx="7" fill="var(--primary)" />`);
+      parts.push(`<text x="${midHorizX.toFixed(2)}" y="${horizLabelY.toFixed(2)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--on-primary)">dx</text>`);
+
+      const midVertY = (pcy + py2) / 2;
+      const vertLabelX = px1 < pcx ? pcx + 18 : pcx - 18;
+      parts.push(`<rect x="${(vertLabelX - 14).toFixed(2)}" y="${(midVertY - 8).toFixed(2)}" width="28" height="15" rx="7" fill="var(--secondary)" />`);
+      parts.push(`<text x="${vertLabelX.toFixed(2)}" y="${(midVertY + 3).toFixed(2)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="var(--on-primary)">dy</text>`);
+    }
+
+    /* =====================================================================
+       8. MINI-GAME SELINGAN BALLOON POP (NO COORDINATES ON BALLOONS)
+       ===================================================================== */
+    function startBalloonGame() {
+      goToView(`balloon`);
+      const arena = document.getElementById(`balloon-arena`);
+      const timerEl = document.getElementById(`balloon-timer`);
+      const bonusEl = document.getElementById(`balloon-bonus`);
+      const statusEl = document.getElementById(`balloon-status-text`);
+      const contLabel = document.getElementById(`balloon-continue-label`);
+
+      if (arena) arena.innerHTML = ``;
+      appState.balloonRemaining = 12;
+      if (timerEl) timerEl.textContent = `Masa: 12s`;
+      if (bonusEl) bonusEl.textContent = `Bonus: +` + appState.bonusScore + ` Mata`;
+      if (statusEl) statusEl.textContent = `Klik atau ketik belon warna-warni sebanyak mungkin!`;
+      if (contLabel) contLabel.textContent = `Langkau & Sambung Kuiz`;
+
+      for (let i = 0; i < 6; i++) {
+        spawnSingleBalloon();
+      }
+
+      appState.balloonSpawnId = setInterval(function () {
+        if (appState.balloonRemaining > 0) {
+          spawnSingleBalloon();
+        }
+      }, 650);
+
+      appState.balloonTimerId = setInterval(function () {
+        appState.balloonRemaining -= 1;
+        if (timerEl) timerEl.textContent = `Masa: ` + Math.max(0, appState.balloonRemaining) + `s`;
+        if (appState.balloonRemaining <= 0) {
+          stopBalloonTimers();
+          if (statusEl) statusEl.textContent = `Masa tamat! Hebat — teruskan ke soalan seterusnya.`;
+          if (contLabel) contLabel.textContent = `Sambung Soalan Seterusnya`;
+        }
+      }, 1000);
+    }
+
+    function spawnSingleBalloon() {
+      const arena = document.getElementById(`balloon-arena`);
+      if (!arena) return;
+      const arenaW = Math.max(arena.clientWidth - 74, 180);
+      const leftPx = Math.floor(Math.random() * arenaW) + 8;
+      const colorClass = `balloon-c` + ((Math.floor(Math.random() * 4)) + 1);
+
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `carnival-balloon`;
+      btn.setAttribute(`aria-label`, `Belon karnival warna-warni`);
+      btn.style.left = leftPx + `px`;
+      btn.style.top = `390px`;
+
+      const body = document.createElement(`div`);
+      body.className = `balloon-body ` + colorClass;
+      const str = document.createElement(`div`);
+      str.className = `balloon-string`;
+
+      btn.appendChild(body);
+      btn.appendChild(str);
+      arena.appendChild(btn);
+
+      const durationMs = 3400 + Math.random() * 1400;
+      const startTime = performance.now();
+      const swayAmp = 10 + Math.random() * 14;
+      const swayFreq = 0.003 + Math.random() * 0.002;
+      let popped = false;
+
+      btn.onclick = function () {
+        if (popped || appState.balloonRemaining <= 0) return;
+        popped = true;
+        appState.bonusScore += 2;
+        playBalloonPopSound();
+
+        const bonusEl = document.getElementById(`balloon-bonus`);
+        if (bonusEl) bonusEl.textContent = `Bonus: +` + appState.bonusScore + ` Mata`;
+
+        const burst = document.createElement(`span`);
+        burst.className = `pop-burst`;
+        burst.textContent = `+2!`;
+        burst.style.left = btn.style.left;
+        burst.style.top = btn.style.top;
+        arena.appendChild(burst);
+        setTimeout(function () {
+          if (burst.parentNode) burst.parentNode.removeChild(burst);
+        }, 700);
+
+        if (btn.parentNode) btn.parentNode.removeChild(btn);
+      };
+
+      function stepBalloon(now) {
+        if (popped || !btn.parentNode || appState.currentView !== `balloon`) return;
+        const progress = (now - startTime) / durationMs;
+        if (progress >= 1) {
+          if (btn.parentNode) btn.parentNode.removeChild(btn);
+          return;
+        }
+        const yPos = 390 - progress * 470;
+        const xOffset = Math.sin(now * swayFreq) * swayAmp;
+        btn.style.top = yPos.toFixed(1) + `px`;
+        btn.style.transform = `translateX(` + xOffset.toFixed(1) + `px)`;
+        requestAnimationFrame(stepBalloon);
+      }
+      requestAnimationFrame(stepBalloon);
+    }
+
+    function stopBalloonTimers() {
+      if (appState.balloonTimerId) {
+        clearInterval(appState.balloonTimerId);
+        appState.balloonTimerId = null;
+      }
+      if (appState.balloonSpawnId) {
+        clearInterval(appState.balloonSpawnId);
+        appState.balloonSpawnId = null;
+      }
+    }
+
+    function finishBalloonGame() {
+      stopBalloonTimers();
+      goToView(`game`);
+      loadQuestion();
+    }
+
+    /* =====================================================================
+       9. COMPLETION, TP CALCULATION & STUDENT RECORD LOGGING
+       ===================================================================== */
+    function computeTP(rank, correct, total) {
+      const ratio = total > 0 ? correct / total : 0;
+      if (rank === `Satria`) {
+        if (ratio >= 0.7) return `TP3`;
+        if (ratio >= 0.4) return `TP2`;
+        return `TP1`;
+      }
+      if (rank === `Panglima`) {
+        if (ratio >= 0.7) return `TP4`;
+        if (ratio >= 0.4) return `TP3`;
+        return `TP2`;
+      }
+      /* Mahkota */
+      if (ratio >= 0.8) return `TP6`;
+      if (ratio >= 0.6) return `TP5`;
+      return `TP4`;
+    }
+
+    async function completeLevel() {
+      const total = appState.questions.length;
+      const accuracy = total > 0 ? Math.round((appState.correctCount / total) * 100) : 0;
+      const finalScore = appState.score + appState.bonusScore;
+      const tp = computeTP(appState.selectedRank, appState.correctCount, total);
+      const isMahkotaComplete = appState.selectedRank === `Mahkota`;
+      const statusText = isMahkotaComplete
+        ? `Lencana Duta Istana Cartes`
+        : (accuracy >= 60 ? `Menguasai` : `Perlu Bimbingan`);
+
+      appState.studentRecords.unshift({
+        name: appState.studentName,
+        className: appState.studentClass,
+        rank: appState.selectedRank,
+        score: finalScore,
+        correctCount: appState.correctCount,
+        totalQuestions: total,
+        accuracy: accuracy,
+        tp: tp,
+        status: statusText
+      });
+
+      await persistRecords();
+
+      goToView(`result`);
+
+      const resName = document.getElementById(`res-name`);
+      const resMeta = document.getElementById(`res-meta`);
+      const resScore = document.getElementById(`res-score`);
+      const resBonusNote = document.getElementById(`res-bonus-note`);
+      const resAcc = document.getElementById(`res-accuracy`);
+      const resCount = document.getElementById(`res-correct-count`);
+      const resTp = document.getElementById(`res-tp`);
+      const resTpBadge = document.getElementById(`result-tp-badge`);
+      const resTpDesc = document.getElementById(`res-tp-desc`);
+      const ambassadorBox = document.getElementById(`ambassador-unlock-box`);
+      const breakdown = document.getElementById(`result-breakdown`);
+
+      if (resName) resName.textContent = appState.studentName;
+      if (resMeta) resMeta.textContent = `Kelas ` + appState.studentClass + ` • Pangkat ` + appState.selectedRank;
+      if (resScore) resScore.textContent = String(finalScore);
+      if (resBonusNote) resBonusNote.textContent = `Kuiz: ` + appState.score + ` + Balloon Pop: ` + appState.bonusScore;
+      if (resAcc) resAcc.textContent = accuracy + `%`;
+      if (resCount) resCount.textContent = appState.correctCount + ` / ` + total + ` Betul`;
+      if (resTp) resTp.textContent = tp;
+      if (resTpBadge) resTpBadge.textContent = tp;
+      if (resTpDesc) resTpDesc.textContent = TP_DESCRIPTIONS[tp] || ``;
+      if (ambassadorBox) ambassadorBox.style.display = isMahkotaComplete ? `flex` : `none`;
+
+      if (breakdown) {
+        breakdown.innerHTML = ``;
+        appState.history.forEach(function (item, idx) {
+          const pill = document.createElement(`span`);
+          pill.className = item.correct ? `badge badge-positive` : `badge badge-error`;
+          pill.textContent = `S` + (idx + 1) + ` (` + item.tp + `): ` + (item.correct ? `Betul` : `Salah`);
+          breakdown.appendChild(pill);
+        });
+      }
+    }
+
+    /* =====================================================================
+       10. TEACHER DASHBOARD & EXCEL CSV DOWNLOAD
+       ===================================================================== */
+    function renderTeacherDashboard() {
+      const records = appState.studentRecords;
+      const totalEl = document.getElementById(`kpi-total-students`);
+      const avgScoreEl = document.getElementById(`kpi-avg-score`);
+      const avgAccEl = document.getElementById(`kpi-avg-acc`);
+      const dutaEl = document.getElementById(`kpi-duta-count`);
+
+      const count = records.length;
+      let sumScore = 0;
+      let sumAcc = 0;
+      let dutaCount = 0;
+
+      records.forEach(function (r) {
+        sumScore += r.score;
+        sumAcc += r.accuracy;
+        if (r.rank === `Mahkota`) dutaCount += 1;
+      });
+
+      if (totalEl) totalEl.textContent = String(count);
+      if (avgScoreEl) avgScoreEl.textContent = count > 0 ? String(Math.round(sumScore / count)) : `0`;
+      if (avgAccEl) avgAccEl.textContent = count > 0 ? Math.round(sumAcc / count) + `%` : `0%`;
+      if (dutaEl) dutaEl.textContent = String(dutaCount);
+
+      renderTeacherTable();
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById(`teacher-table-body`);
+      const emptyBox = document.getElementById(`teacher-empty-state`);
+      const tableWrap = document.getElementById(`teacher-table-wrap`);
+      const searchInput = document.getElementById(`teacher-search`);
+      const filterSelect = document.getElementById(`teacher-rank-filter`);
+
+      if (!tbody) return;
+
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : ``;
+      const rankFilter = filterSelect ? filterSelect.value : `Semua`;
+
+      const filtered = appState.studentRecords.filter(function (r) {
+        const matchRank = rankFilter === `Semua` || r.rank === rankFilter;
+        const matchText = !query ||
+          r.name.toLowerCase().includes(query) ||
+          r.className.toLowerCase().includes(query);
+        return matchRank && matchText;
+      });
+
+      if (appState.studentRecords.length === 0) {
+        if (emptyBox) emptyBox.style.display = `block`;
+        if (tableWrap) tableWrap.style.display = `none`;
+        tbody.innerHTML = ``;
+        return;
+      }
+
+      if (emptyBox) emptyBox.style.display = `none`;
+      if (tableWrap) tableWrap.style.display = `block`;
+
+      tbody.innerHTML = ``;
+      if (filtered.length === 0) {
+        const tr = document.createElement(`tr`);
+        const td = document.createElement(`td`);
+        td.colSpan = 7;
+        td.textContent = `Tiada rekod murid yang sepadan dengan carian anda.`;
+        td.style.textAlign = `center`;
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach(function (r) {
+        const tr = document.createElement(`tr`);
+
+        const cells = [
+          r.name,
+          r.className,
+          r.rank,
+          String(r.score),
+          r.correctCount + ` / ` + r.totalQuestions,
+          r.tp
+        ];
+
+        cells.forEach(function (val) {
+          const td = document.createElement(`td`);
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+
+        const statusTd = document.createElement(`td`);
+        const statusBadge = document.createElement(`span`);
+        statusBadge.className = r.rank === `Mahkota`
+          ? `badge badge-warning`
+          : (r.accuracy >= 60 ? `badge badge-positive` : `badge badge-error`);
+        statusBadge.textContent = r.status;
+        statusTd.appendChild(statusBadge);
+        tr.appendChild(statusTd);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeCsvCell(val) {
+      const s = String(val === undefined || val === null ? `` : val);
+      return `"` + s.replace(/"/g, `""`) + `"`;
+    }
+
+    function downloadTeacherCsv() {
+      const headers = [`Nama`, `Kelas`, `Pangkat`, `Skor`, `Bilangan Betul`, `TP`, `Status`];
+      const rows = [headers.map(escapeCsvCell).join(`,`)];
+
+      appState.studentRecords.forEach(function (r) {
+        const row = [
+          r.name,
+          r.className,
+          r.rank,
+          r.score,
+          r.correctCount + `/` + r.totalQuestions,
+          r.tp,
+          r.status
+        ];
+        rows.push(row.map(escapeCsvCell).join(`,`));
+      });
+
+      const csvContent = `\uFEFF` + rows.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `laporan_prestasi_istana_cartes.csv`
+        });
+      }
+
+      const msgEl = document.getElementById(`teacher-action-msg`);
+      if (msgEl) {
+        msgEl.textContent = `Laporan Excel (CSV) berjaya dijana untuk dimuat turun.`;
+        msgEl.classList.add(`visible`);
+        setTimeout(function () { msgEl.classList.remove(`visible`); }, 3500);
+      }
+    }
+
+    async function clearTeacherRecords(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-soft`);
+        btn.classList.add(`btn-danger`);
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Klik Sekali Lagi untuk Padam</span>`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger`);
+            btn.classList.add(`btn-soft`);
+            btn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i><span>Padam Rekod</span>`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger`);
+      btn.classList.add(`btn-soft`);
+      btn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i><span>Padam Rekod</span>`;
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+
+      appState.studentRecords = [];
+      await persistRecords();
+      renderTeacherDashboard();
+      updateHomeRecordCount();
+    }
+
+    /* =====================================================================
+       11. THREE.JS 3D MOVING CARNIVAL CASTLE BACKGROUND
+       ===================================================================== */
+    function readTokenColor(varName, fallbackNum) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      if (!val || !window.THREE) return fallbackNum;
+      try {
+        return new THREE.Color(val);
+      } catch (e) {
+        return fallbackNum;
+      }
+    }
+
+    function initCarnivalBackground3D() {
+      const canvas = document.getElementById(`carnival-bg-canvas`);
+      if (!canvas || !window.THREE) return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 120);
+      camera.position.set(0, 4.5, 22);
+      camera.lookAt(0, 3, 0);
+
+      const cPrimary = readTokenColor(`--primary`, 0xc2207f);
+      const cSecondary = readTokenColor(`--secondary`, 0x7c52aa);
+      const cTertiary = readTokenColor(`--tertiary`, 0x0096cc);
+      const cGold = readTokenColor(`--data-4`, 0xd96a00);
+      const cCard = readTokenColor(`--surface-container-low`, 0xffffff);
+      const cSoft = readTokenColor(`--primary-container`, 0xf080c0);
+
+      /* Lighting */
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xf2e8f2, 1.15);
+      scene.add(hemi);
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+      dirLight.position.set(10, 16, 12);
+      scene.add(dirLight);
+
+      /* Rolling carnival lawn hill */
+      const hillGeo = new THREE.CylinderGeometry(28, 30, 3, 36);
+      const hillMat = new THREE.MeshStandardMaterial({ color: cSoft, roughness: 0.9, transparent: true, opacity: 0.35 });
+      const hill = new THREE.Mesh(hillGeo, hillMat);
+      hill.position.set(0, -3.5, -8);
+      scene.add(hill);
+
+      /* Stylized 3D Istana Cartes (Castle silhouettes on left-back) */
+      const castleGroup = new THREE.Group();
+      castleGroup.position.set(-10.5, -1.8, -11);
+
+      const wallMat = new THREE.MeshStandardMaterial({ color: cCard, roughness: 0.65 });
+      const roofPinkMat = new THREE.MeshStandardMaterial({ color: cPrimary, roughness: 0.45 });
+      const roofGrapeMat = new THREE.MeshStandardMaterial({ color: cSecondary, roughness: 0.45 });
+      const roofSkyMat = new THREE.MeshStandardMaterial({ color: cTertiary, roughness: 0.45 });
+
+      const keep = new THREE.Mesh(new THREE.BoxGeometry(5.4, 4.2, 3.6), wallMat);
+      keep.position.y = 2.1;
+      castleGroup.add(keep);
+
+      const centerTower = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.25, 6.2, 16), wallMat);
+      centerTower.position.set(0, 3.1, 0);
+      castleGroup.add(centerTower);
+
+      const centerRoof = new THREE.Mesh(new THREE.ConeGeometry(1.55, 2.5, 16), roofPinkMat);
+      centerRoof.position.set(0, 7.45, 0);
+      castleGroup.add(centerRoof);
+
+      const leftTower = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 4.8, 14), wallMat);
+      leftTower.position.set(-2.6, 2.4, 0.4);
+      castleGroup.add(leftTower);
+      const leftRoof = new THREE.Mesh(new THREE.ConeGeometry(1.2, 2.0, 14), roofGrapeMat);
+      leftRoof.position.set(-2.6, 5.8, 0.4);
+      castleGroup.add(leftRoof);
+
+      const rightTower = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 4.8, 14), wallMat);
+      rightTower.position.set(2.6, 2.4, 0.4);
+      castleGroup.add(rightTower);
+      const rightRoof = new THREE.Mesh(new THREE.ConeGeometry(1.2, 2.0, 14), roofSkyMat);
+      rightRoof.position.set(2.6, 5.8, 0.4);
+      castleGroup.add(rightRoof);
+
+      scene.add(castleGroup);
+
+      /* Slowly Rotating 3D Ferris Wheel on right-back */
+      const ferrisGroup = new THREE.Group();
+      ferrisGroup.position.set(10.5, 4.2, -10);
+
+      const legMat = new THREE.MeshStandardMaterial({ color: cSecondary, roughness: 0.5 });
+      const leg1 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 8.2, 8), legMat);
+      leg1.position.set(-1.6, -3.5, 0.6);
+      leg1.rotation.z = -0.25;
+      ferrisGroup.add(leg1);
+
+      const leg2 = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 8.2, 8), legMat);
+      leg2.position.set(1.6, -3.5, 0.6);
+      leg2.rotation.z = 0.25;
+      ferrisGroup.add(leg2);
+
+      const wheelGroup = new THREE.Group();
+      const rimMat = new THREE.MeshStandardMaterial({ color: cPrimary, roughness: 0.4 });
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(4.6, 0.14, 10, 36), rimMat);
+      wheelGroup.add(rim);
+
+      const innerRim = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.08, 8, 28), new THREE.MeshStandardMaterial({ color: cTertiary }));
+      wheelGroup.add(innerRim);
+
+      const gondolas = [];
+      const gondolaColors = [cPrimary, cSecondary, cTertiary, cGold];
+      const spokeCount = 10;
+      for (let i = 0; i < spokeCount; i++) {
+        const ang = (i / spokeCount) * Math.PI * 2;
+        const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 9.2, 6), legMat);
+        spoke.rotation.z = ang;
+        wheelGroup.add(spoke);
+
+        const gPivot = new THREE.Group();
+        gPivot.position.set(Math.cos(ang) * 4.6, Math.sin(ang) * 4.6, 0);
+        const pod = new THREE.Mesh(
+          new THREE.BoxGeometry(0.75, 0.75, 0.75),
+          new THREE.MeshStandardMaterial({ color: gondolaColors[i % gondolaColors.length], roughness: 0.35 })
+        );
+        pod.position.y = -0.45;
+        gPivot.add(pod);
+        wheelGroup.add(gPivot);
+        gondolas.push(gPivot);
+      }
+
+      ferrisGroup.add(wheelGroup);
+      scene.add(ferrisGroup);
+
+      /* Blinking Carnival String Lights across background */
+      const bulbMeshes = [];
+      const bulbColors = [cPrimary, cTertiary, cGold, cSecondary];
+      for (let i = -14; i <= 14; i += 2) {
+        const t = i / 14;
+        const bulbMat = new THREE.MeshStandardMaterial({
+          color: bulbColors[Math.abs(i / 2) % bulbColors.length],
+          emissive: bulbColors[Math.abs(i / 2) % bulbColors.length],
+          emissiveIntensity: 0.55
+        });
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), bulbMat);
+        bulb.position.set(i, 8.8 - (1 - t * t) * 1.4, -7);
+        scene.add(bulb);
+        bulbMeshes.push({ mesh: bulb, phase: i * 0.45 });
+      }
+
+      /* Floating 3D Carnival Hot-Air Balloons (NO clouds!) */
+      const floaters = [];
+      const floaterPositions = [
+        { x: -5.5, y: 7.2, z: -14, color: cTertiary },
+        { x: 3.5, y: 8.5, z: -15, color: cPrimary },
+        { x: 15.0, y: 9.2, z: -16, color: cGold }
+      ];
+      floaterPositions.forEach(function (fp, idx) {
+        const grp = new THREE.Group();
+        const env = new THREE.Mesh(
+          new THREE.SphereGeometry(0.95, 16, 14),
+          new THREE.MeshStandardMaterial({ color: fp.color, roughness: 0.4 })
+        );
+        env.scale.y = 1.18;
+        grp.add(env);
+        const basket = new THREE.Mesh(
+          new THREE.BoxGeometry(0.4, 0.35, 0.4),
+          new THREE.MeshStandardMaterial({ color: cSecondary })
+        );
+        basket.position.y = -1.45;
+        grp.add(basket);
+        grp.position.set(fp.x, fp.y, fp.z);
+        scene.add(grp);
+        floaters.push({ group: grp, baseY: fp.y, phase: idx * 1.9 });
+      });
+
+      const prefersReduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+
+      window.addEventListener(`resize`, function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animateBg(timeMs) {
+        const t = timeMs * 0.001;
+        if (!prefersReduced) {
+          wheelGroup.rotation.z = t * 0.22;
+          gondolas.forEach(function (g) {
+            g.rotation.z = -wheelGroup.rotation.z;
+          });
+
+          bulbMeshes.forEach(function (b) {
+            const pulse = 0.25 + 0.75 * Math.pow(Math.max(0, Math.sin(t * 3.2 + b.phase)), 2);
+            b.mesh.material.emissiveIntensity = pulse;
+            const sc = 0.88 + pulse * 0.24;
+            b.mesh.scale.set(sc, sc, sc);
+          });
+
+          floaters.forEach(function (f) {
+            f.group.position.y = f.baseY + Math.sin(t * 0.9 + f.phase) * 0.45;
+            f.group.rotation.y = t * 0.35 + f.phase;
+          });
+
+          castleGroup.rotation.y = Math.sin(t * 0.25) * 0.06;
+          camera.position.x = Math.sin(t * 0.18) * 0.5;
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(animateBg);
+      }
+      requestAnimationFrame(animateBg);
+    }
+
+    /* =====================================================================
+       12. THREE.JS INTERACTIVE 3D DARTBOARD & AUTOMATIC DART THROW
+       ===================================================================== */
+    const dart3D = {
+      renderer: null,
+      scene: null,
+      camera: null,
+      boardGroup: null,
+      dartGroup: null,
+      sectorTargets: [
+        { x: -0.95, y: 0.95 },  /* A: Top-Left */
+        { x: 0.95, y: 0.95 },   /* B: Top-Right */
+        { x: -0.95, y: -0.95 }, /* C: Bottom-Left */
+        { x: 0.95, y: -0.95 }   /* D: Bottom-Right */
+      ],
+      flying: false,
+      flyStart: 0,
+      flyDuration: 460,
+      targetPos: { x: 0, y: 0, z: 0.22 },
+      onLandCallback: null,
+      hitRing: null,
+      wobbleTime: 0
+    };
+
+    function createDartboardTexture() {
+      const c = document.createElement(`canvas`);
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext(`2d`);
+
+      const cx = 256;
+      const cy = 256;
+      const rOuter = 240;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colA = styles.getPropertyValue(`--primary`).trim() || `#c2207f`;
+      const colB = styles.getPropertyValue(`--tertiary`).trim() || `#0096cc`;
+      const colC = styles.getPropertyValue(`--secondary`).trim() || `#7c52aa`;
+      const colD = styles.getPropertyValue(`--data-4`).trim() || `#d96a00`;
+      const colCream = styles.getPropertyValue(`--surface-container-low`).trim() || `#ffffff`;
+      const colInk = styles.getPropertyValue(`--on-surface`).trim() || `#2e1a28`;
+
+      ctx.fillStyle = colInk;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 252, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* 4 Quadrants: A (top-left), B (top-right), C (bottom-left), D (bottom-right) */
+      const quads = [
+        { label: `A`, start: Math.PI, end: Math.PI * 1.5, color: colA, lx: 158, ly: 162 },
+        { label: `B`, start: Math.PI * 1.5, end: Math.PI * 2, color: colB, lx: 354, ly: 162 },
+        { label: `C`, start: Math.PI * 0.5, end: Math.PI, color: colC, lx: 158, ly: 358 },
+        { label: `D`, start: 0, end: Math.PI * 0.5, color: colD, lx: 354, ly: 358 }
+      ];
+
+      quads.forEach(function (q) {
+        ctx.fillStyle = q.color;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, rOuter, q.start, q.end);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      /* Concentric carnival rings */
+      ctx.strokeStyle = colCream;
+      ctx.lineWidth = 6;
+      [180, 115, 52].forEach(function (r) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      /* Quadrant dividers */
+      ctx.beginPath();
+      ctx.moveTo(cx - rOuter, cy);
+      ctx.lineTo(cx + rOuter, cy);
+      ctx.moveTo(cx, cy - rOuter);
+      ctx.lineTo(cx, cy + rOuter);
+      ctx.stroke();
+
+      /* Bullseye */
+      ctx.fillStyle = colCream;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = colA;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* Crisp Letter Badges A, B, C, D */
+      quads.forEach(function (q) {
+        ctx.fillStyle = colCream;
+        ctx.beginPath();
+        ctx.arc(q.lx, q.ly, 34, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = colInk;
+        ctx.font = `900 42px "DM Sans", sans-serif`;
+        ctx.textAlign = `center`;
+        ctx.textBaseline = `middle`;
+        ctx.fillText(q.label, q.lx, q.ly + 2);
+      });
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    function initDartboard3D() {
+      const canvas = document.getElementById(`dartboard-canvas`);
+      if (!canvas || !window.THREE) return;
+
+      const wrap = canvas.parentElement;
+      const w = Math.max((wrap ? wrap.clientWidth : 400), 280);
+      const h = Math.max((wrap ? wrap.clientHeight : 260), 240);
+
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(w, h);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 40);
+      camera.position.set(0, 0.35, 7.6);
+      camera.lookAt(0, 0, 0);
+
+      const amb = new THREE.AmbientLight(0xffffff, 1.0);
+      scene.add(amb);
+      const key = new THREE.DirectionalLight(0xffffff, 0.85);
+      key.position.set(3, 5, 6);
+      scene.add(key);
+
+      const boardGroup = new THREE.Group();
+      const boardGeo = new THREE.CylinderGeometry(2.35, 2.35, 0.28, 48);
+      boardGeo.rotateX(Math.PI / 2);
+
+      const faceTex = createDartboardTexture();
+      const sideMat = new THREE.MeshStandardMaterial({ color: readTokenColor(`--on-surface`, 0x2e1a28), roughness: 0.6 });
+      const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.45 });
+      const boardMesh = new THREE.Mesh(boardGeo, [sideMat, faceMat, sideMat]);
+      boardGroup.add(boardMesh);
+
+      /* Hit highlight ring */
+      const ringGeo = new THREE.RingGeometry(0.18, 0.28, 24);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0 });
+      const hitRing = new THREE.Mesh(ringGeo, ringMat);
+      hitRing.position.z = 0.17;
+      boardGroup.add(hitRing);
+
+      scene.add(boardGroup);
+
+      /* 3D Dart Projectile */
+      const dartGroup = new THREE.Group();
+      const tipMat = new THREE.MeshStandardMaterial({ color: 0x2e1a28, metalness: 0.6, roughness: 0.3 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: readTokenColor(`--primary`, 0xc2207f), roughness: 0.3 });
+      const finMat = new THREE.MeshStandardMaterial({ color: readTokenColor(`--tertiary`, 0x0096cc), side: THREE.DoubleSide });
+
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.35, 12), tipMat);
+      tip.rotation.x = -Math.PI / 2;
+      tip.position.z = -0.55;
+      dartGroup.add(tip);
+
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.75, 12), bodyMat);
+      barrel.rotation.x = Math.PI / 2;
+      dartGroup.add(barrel);
+
+      const fin1 = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.34), finMat);
+      fin1.position.z = 0.42;
+      fin1.rotation.y = Math.PI / 2;
+      dartGroup.add(fin1);
+
+      const fin2 = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.34), finMat);
+      fin2.position.z = 0.42;
+      fin2.rotation.x = Math.PI / 2;
+      dartGroup.add(fin2);
+
+      dartGroup.visible = false;
+      scene.add(dartGroup);
+
+      /* Click directly on 3D Dartboard sectors A, B, C, D */
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      canvas.addEventListener(`click`, function (ev) {
+        if (appState.answered || appState.currentView !== `game`) return;
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObject(boardMesh);
+        if (hits.length > 0) {
+          const p = boardGroup.worldToLocal(hits[0].point.clone());
+          let idx = 0;
+          if (p.x < 0 && p.y >= 0) idx = 0;      /* A */
+          else if (p.x >= 0 && p.y >= 0) idx = 1; /* B */
+          else if (p.x < 0 && p.y < 0) idx = 2;  /* C */
+          else idx = 3;                           /* D */
+          submitChoice(idx);
+        }
+      });
+
+      dart3D.renderer = renderer;
+      dart3D.scene = scene;
+      dart3D.camera = camera;
+      dart3D.boardGroup = boardGroup;
+      dart3D.dartGroup = dartGroup;
+      dart3D.hitRing = hitRing;
+
+      window.addEventListener(`resize`, resizeDartboardScene);
+
+      function renderDartLoop(now) {
+        const t = now * 0.001;
+        if (dart3D.flying) {
+          const p = Math.min(1, (now - dart3D.flyStart) / dart3D.flyDuration);
+          const ease = 1 - Math.pow(1 - p, 3);
+          const arcY = Math.sin(p * Math.PI) * 1.15;
+
+          dartGroup.position.x = ease * dart3D.targetPos.x;
+          dartGroup.position.y = -1.2 + (dart3D.targetPos.y + 1.2) * ease + arcY;
+          dartGroup.position.z = 5.4 + (dart3D.targetPos.z - 5.4) * ease;
+          dartGroup.rotation.x = (1 - p) * 0.45;
+          dartGroup.rotation.z = p * Math.PI * 2;
+
+          if (p >= 1) {
+            dart3D.flying = false;
+            dart3D.wobbleTime = now;
+            if (dart3D.hitRing) {
+              dart3D.hitRing.position.x = dart3D.targetPos.x;
+              dart3D.hitRing.position.y = dart3D.targetPos.y;
+              dart3D.hitRing.material.opacity = 0.95;
+            }
+            if (typeof dart3D.onLandCallback === `function`) {
+              const cb = dart3D.onLandCallback;
+              dart3D.onLandCallback = null;
+              cb();
+            }
+          }
+        } else {
+          boardGroup.rotation.y = Math.sin(t * 1.1) * 0.11;
+          boardGroup.rotation.x = Math.cos(t * 0.8) * 0.04;
+          if (dartGroup.visible) {
+            const localPos = new THREE.Vector3(dart3D.targetPos.x, dart3D.targetPos.y, dart3D.targetPos.z + 0.55);
+            localPos.applyEuler(boardGroup.rotation);
+            dartGroup.position.copy(localPos);
+            const age = Math.max(0, (now - dart3D.wobbleTime) * 0.001);
+            const damp = Math.exp(-age * 6) * Math.sin(age * 38) * 0.08;
+            dartGroup.rotation.x = boardGroup.rotation.x + damp;
+            dartGroup.rotation.y = boardGroup.rotation.y;
+          }
+          if (dart3D.hitRing && dart3D.hitRing.material.opacity > 0) {
+            dart3D.hitRing.material.opacity = Math.max(0, dart3D.hitRing.material.opacity - 0.03);
+            const s = 1 + (1 - dart3D.hitRing.material.opacity) * 0.9;
+            dart3D.hitRing.scale.set(s, s, 1);
+          }
+        }
+        renderer.render(scene, camera);
+        requestAnimationFrame(renderDartLoop);
+      }
+      requestAnimationFrame(renderDartLoop);
+    }
+
+    function resizeDartboardScene() {
+      if (!dart3D.renderer || !dart3D.camera) return;
+      const canvas = document.getElementById(`dartboard-canvas`);
+      if (!canvas || !canvas.parentElement) return;
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      if (w > 0 && h > 0) {
+        dart3D.camera.aspect = w / h;
+        dart3D.camera.updateProjectionMatrix();
+        dart3D.renderer.setSize(w, h);
+      }
+    }
+
+    function resetDartProjectile() {
+      dart3D.flying = false;
+      dart3D.onLandCallback = null;
+      if (dart3D.dartGroup) dart3D.dartGroup.visible = false;
+      if (dart3D.hitRing) dart3D.hitRing.material.opacity = 0;
+    }
+
+    function launchDartAnimation(sectorIndex, isCorrect, callback) {
+      if (!dart3D.dartGroup || !dart3D.boardGroup) {
+        callback();
+        return;
+      }
+      const base = dart3D.sectorTargets[sectorIndex] || dart3D.sectorTargets[0];
+      const scale = isCorrect ? 0.85 : 1.25;
+      dart3D.targetPos = {
+        x: base.x * scale,
+        y: base.y * scale,
+        z: 0.16
+      };
+      dart3D.boardGroup.rotation.set(0, 0, 0);
+      dart3D.dartGroup.visible = true;
+      dart3D.flying = true;
+      dart3D.flyStart = performance.now();
+      dart3D.onLandCallback = callback;
+    }
+
+    /* =====================================================================
+       13. BOOTSTRAP
+       ===================================================================== */
+    if (document.readyState === `loading`) {
+      document.addEventListener(`DOMContentLoaded`, initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
